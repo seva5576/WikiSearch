@@ -19,14 +19,15 @@ public class ConsoleUi {
         System.out.println("\n--- Результаты поиска ---");
         for (int i = 0; i < results.size(); i++) {
             SearchResult res = results.get(i);
-            System.out.printf("%d. %s\n   %s\n", i + 1, res.title, res.getCleanSnippet());
+            System.out.println((i + 1) + ". " + res.title);
+            System.out.println("   " + res.getCleanSnippet());
         }
         System.out.println("-------------------------");
     }
     // 3. Получаем выбор пользователя (номер статьи)
     public int getUserChoice(int maxChoices) {
         while (true) {
-            System.out.printf("Выберите номер статьи (1-%d) или 0 для нового поиска: ", maxChoices);
+            System.out.print("Выберите номер статьи (1-" + maxChoices + ") или 0 для нового поиска: ");
             String input = scanner.nextLine().trim();
             try {
                 int choice = Integer.parseInt(input);
